@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeftRight,
   Bell,
@@ -30,7 +30,8 @@ const userNavigation = [
 const adminNavigation = [
   { label: "Admin Dashboard", path: "/", icon: LayoutDashboard },
   { label: "User Management", path: "/admin/users", icon: Users },
-  { label: "Notifications", path: "/notifications", icon: Bell }
+  { label: "Notifications", path: "/notifications", icon: Bell },
+  { label: "Settings", path: "/settings", icon: SettingsIcon }
 ];
 
 const pageDescriptions = {
@@ -411,7 +412,3 @@ function AppShell() {
 }
 
 export default AppShell;
-
-
-
-
