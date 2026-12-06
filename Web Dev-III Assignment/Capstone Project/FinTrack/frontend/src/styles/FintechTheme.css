@@ -262,3 +262,200 @@ html[data-theme="light"] .auth-github-button {
 @media (max-width: 480px) {
   .auth-card { border-radius: 20px !important; padding: 25px 20px !important; }
 }
+
+/* ==========================================
+   SHARED PAGE HEADER + INNER PAGE REFINEMENT
+   ========================================== */
+
+/* The workspace header should be a slim navigation row, not a giant card. */
+.shell-topbar {
+  min-height: 0 !important;
+  padding: 0 0 17px !important;
+  margin: 0 0 25px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.shell-heading { gap: 12px !important; }
+.shell-heading h1 {
+  margin: 0 !important;
+  font-size: clamp(25px,2.2vw,31px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.035em !important;
+}
+.shell-heading p:last-child {
+  margin-top: 5px !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+.shell-heading .shell-eyebrow {
+  margin-bottom: 5px !important;
+  font-size: 9px !important;
+  letter-spacing: 1.8px !important;
+}
+.shell-actions { gap: 10px !important; }
+.shell-actions .notification-btn,
+.shell-actions .top-avatar {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 13px !important;
+}
+.shell-actions .top-avatar { border-radius: 50% !important; }
+.page-content { min-width: 0; }
+.page-content > .dashboard,
+.page-content > .transactions-page,
+.page-content > .analytics-page,
+.page-content > .budgets-page { width: 100%; max-width: 1500px; }
+
+/* Consistent surface language across Transactions, Budgets and Analytics. */
+.transactions-page .stat-card,
+.transactions-page .transactions-panel,
+.budgets-page .summary-card,
+.budgets-page .budget-section,
+.budgets-page .budget-card,
+.analytics-page .summary-card,
+.analytics-page .analytics-insight-card,
+.analytics-page .analytics-card {
+  border: 1px solid var(--border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow) !important;
+}
+.transactions-page .stat-card,
+.transactions-page .transactions-panel,
+.budgets-page .summary-card,
+.budgets-page .budget-section,
+.budgets-page .budget-card,
+.analytics-page .summary-card,
+.analytics-page .analytics-insight-card,
+.analytics-page .analytics-card {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+.transactions-page .stat-card h2,
+.budgets-page .summary-card h2,
+.analytics-page .summary-card h2,
+.analytics-page .analytics-insight-card strong {
+  color: var(--text-primary) !important;
+  font-variant-numeric: tabular-nums;
+}
+.transactions-page .stat-card h3,
+.budgets-page .summary-card h3,
+.analytics-page .summary-card h3,
+.analytics-page .analytics-insight-card .insight-label {
+  color: var(--text-secondary) !important;
+}
+.transactions-page .transaction-controls {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border) !important;
+}
+.transactions-page .table-header {
+  color: var(--text-secondary) !important;
+  background: var(--bg-secondary) !important;
+}
+.transactions-page .transaction-row {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border) !important;
+}
+.transactions-page .transaction-name strong,
+.transactions-page .transaction-row > span,
+.transactions-page .transaction-row > div { color: inherit; }
+.budgets-page .budget-heading h2,
+.budgets-page .budget-card h3,
+.analytics-page .analytics-heading h1,
+.analytics-page .analytics-section-heading h2 {
+  color: var(--text-primary) !important;
+}
+.budgets-page .budget-heading p,
+.budgets-page .budget-card p,
+.analytics-page .analytics-heading p,
+.analytics-page .analytics-section-heading p,
+.analytics-page .analytics-insight-card p {
+  color: var(--text-secondary) !important;
+}
+.budgets-page .month-selectors select,
+.budgets-page .month-selectors input,
+.analytics-page .analytics-year-control select {
+  color: var(--text-primary) !important;
+  background: var(--bg-elevated) !important;
+  border-color: var(--border-strong) !important;
+}
+.analytics-page .analytics-heading {
+  align-items: center;
+  gap: 22px;
+  margin: 0 0 24px !important;
+  padding: 0 0 19px;
+  border-bottom: 1px solid var(--border);
+}
+.analytics-page .analytics-heading h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(25px,2.4vw,32px);
+  line-height: 1.2;
+}
+.analytics-page .analytics-heading p { max-width: 620px; line-height: 1.55; }
+.analytics-page .analytics-card { padding: 23px !important; }
+.analytics-page .analytics-insight-card { padding: 21px !important; }
+.analytics-page .analytics-chart-tag {
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--border-strong) !important;
+}
+.analytics-page .analytics-empty {
+  color: var(--text-secondary) !important;
+  background: var(--bg-secondary) !important;
+  border: 1px dashed var(--border-strong) !important;
+}
+html[data-theme="light"] .transactions-page .stat-card,
+html[data-theme="light"] .transactions-page .transactions-panel,
+html[data-theme="light"] .budgets-page .summary-card,
+html[data-theme="light"] .budgets-page .budget-section,
+html[data-theme="light"] .budgets-page .budget-card,
+html[data-theme="light"] .analytics-page .summary-card,
+html[data-theme="light"] .analytics-page .analytics-insight-card,
+html[data-theme="light"] .analytics-page .analytics-card {
+  background: #fff !important;
+  color: #29231d !important;
+  border-color: rgba(55,43,31,.11) !important;
+  box-shadow: 0 9px 26px rgba(48,37,27,.055) !important;
+}
+html[data-theme="light"] .shell-topbar {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(55,43,31,.12) !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .shell-heading h1,
+html[data-theme="light"] .analytics-page .analytics-heading h1,
+html[data-theme="light"] .analytics-page .analytics-section-heading h2,
+html[data-theme="light"] .budgets-page .budget-heading h2,
+html[data-theme="light"] .budgets-page .budget-card h3 { color: #29231d !important; }
+html[data-theme="light"] .shell-heading p:last-child,
+html[data-theme="light"] .transactions-page .panel-heading p,
+html[data-theme="light"] .transactions-page .stat-note,
+html[data-theme="light"] .analytics-page .analytics-heading p,
+html[data-theme="light"] .analytics-page .analytics-section-heading p,
+html[data-theme="light"] .analytics-page .analytics-insight-card p,
+html[data-theme="light"] .budgets-page .budget-heading p,
+html[data-theme="light"] .budgets-page .budget-card p { color: #6d6258 !important; }
+
+@media (max-width: 760px) {
+  .shell-topbar {
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    margin-bottom: 20px !important;
+  }
+  .shell-heading h1 { font-size: 25px !important; }
+  .shell-heading p:last-child { max-width: 44ch; }
+  .shell-actions { gap: 7px !important; }
+  .shell-actions .notification-btn,
+  .shell-actions .top-avatar {
+    width: 36px !important; height: 36px !important;
+    min-width: 36px !important; min-height: 36px !important;
+  }
+  .analytics-page .analytics-heading { align-items: flex-start; flex-direction: column; }
+}
