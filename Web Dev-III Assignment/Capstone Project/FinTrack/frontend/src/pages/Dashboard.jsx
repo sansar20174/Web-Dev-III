@@ -202,8 +202,8 @@ function Dashboard() {
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--text-muted)", fontSize: 11 }} tickFormatter={(v) => v >= 1000 ? `₹${v / 1000}k` : `₹${v}`} />
                 <Tooltip formatter={(value) => currency(value)} contentStyle={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)", borderRadius: 16, color: "var(--text-primary)" }} />
                 <Legend />
-                <Line type="monotone" dataKey="income" name="Income" stroke="#3b82f6" strokeWidth={2.8} dot={{ r: 4, fill: "#3b82f6", stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6 }} />
-                <Line type="monotone" dataKey="expense" name="Expenses" stroke="#18181b" strokeWidth={2.5} strokeDasharray="5 4" dot={{ r: 4, fill: "#18181b", stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6 }} />
+                <Line type="monotone" dataKey="income" name="Income" stroke="#c9b8a0" strokeWidth={2.8} dot={{ r: 4, fill: "#c9b8a0", stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6 }} />
+                <Line type="monotone" dataKey="expense" name="Expenses" stroke="#a78b71" strokeWidth={2.5} strokeDasharray="5 4" dot={{ r: 4, fill: "#a78b71", stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>

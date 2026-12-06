@@ -9,7 +9,7 @@ const savedTheme = localStorage.getItem("fintrack-theme");
 document.documentElement.dataset.theme =
   savedTheme === "light" || savedTheme === "dark"
     ? savedTheme
-    : "light";
+    : "dark";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

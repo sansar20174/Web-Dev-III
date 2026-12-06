@@ -50,7 +50,7 @@ function getInitialTheme() {
     return savedTheme;
   }
 
-  return "light";
+  return "dark";
 }
 
 function AppShell() {

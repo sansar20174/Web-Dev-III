@@ -15,7 +15,7 @@ function Login() {
       : ""
   );
   const [loading, setLoading] = useState(false);
-  const [theme, setTheme] = useState(() => localStorage.getItem("fintrack-theme") || "light");
+  const [theme, setTheme] = useState(() => localStorage.getItem("fintrack-theme") || "dark");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

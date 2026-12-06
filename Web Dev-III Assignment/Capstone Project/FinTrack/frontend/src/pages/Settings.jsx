@@ -17,7 +17,7 @@ function Settings() {
   const navigate = useNavigate();
   const [user] = useState(readUser);
   const [theme, setTheme] = useState(() => (
-    localStorage.getItem("fintrack-theme") || "light"
+    localStorage.getItem("fintrack-theme") || "dark"
   ));
 
   useEffect(() => {
