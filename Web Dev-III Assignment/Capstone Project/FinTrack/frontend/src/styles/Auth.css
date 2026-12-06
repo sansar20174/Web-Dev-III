@@ -430,3 +430,10 @@
   flex: 1;
   background: var(--border);
 }
+
+.auth-theme-toggle:focus-visible,
+.auth-github-button:focus-visible,
+.auth-card input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 3px;
+}

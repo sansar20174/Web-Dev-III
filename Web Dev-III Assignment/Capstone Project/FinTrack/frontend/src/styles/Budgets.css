@@ -556,3 +556,34 @@
     transition: none;
   }
 }
+
+.budgets-page .summary-card h2 {
+  font-variant-numeric: tabular-nums;
+}
+
+.budgets-page .summary-card:nth-child(1) {
+  border-top: 3px solid #22c55e;
+}
+
+.budgets-page .summary-card:nth-child(2) {
+  border-top: 3px solid #f97316;
+}
+
+.budgets-page .summary-card:nth-child(3) {
+  border-top: 3px solid var(--accent);
+}
+
+.budgets-page .add-btn:focus-visible,
+.budgets-page .budget-actions button:focus-visible,
+.budgets-page .modal-actions button:focus-visible,
+.budgets-page .month-selectors select:focus-visible,
+.budgets-page .month-selectors input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .budgets-page .budget-card {
+    transition: none;
+  }
+}

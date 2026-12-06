@@ -385,3 +385,24 @@
     padding: 17px;
   }
 }
+
+.analytics-page .summary-card h2,
+.analytics-insight-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-insight-card {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.analytics-insight-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-strong));
+  box-shadow: 0 15px 34px rgb(2 10 20 / 16%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analytics-insight-card {
+    transition: none;
+  }
+}

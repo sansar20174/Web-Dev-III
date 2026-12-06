@@ -428,3 +428,19 @@
     transition: none;
   }
 }
+
+.notifications-page .notification-card {
+  min-width: 0;
+}
+
+.notifications-page .notification-content h3,
+.notifications-page .notification-content p {
+  overflow-wrap: anywhere;
+}
+
+.notifications-page .notification-actions button:focus-visible,
+.notifications-page .notification-filters button:focus-visible,
+.notifications-page .notification-filter-empty button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 3px;
+}
