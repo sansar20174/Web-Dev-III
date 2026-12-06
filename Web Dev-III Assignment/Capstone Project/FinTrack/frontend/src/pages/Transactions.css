@@ -1,0 +1,393 @@
+/* =========================================
+   TRANSACTIONS PAGE
+========================================= */
+
+.transactions-page {
+  width: 100%;
+  max-width: 1500px;
+}
+
+.transactions-page .welcome-section {
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.transactions-page .welcome-section h2 {
+  font-size: clamp(23px, 2.4vw, 30px);
+  letter-spacing: -1.1px;
+}
+
+.transactions-page .welcome-section p {
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.transactions-page .primary-btn {
+  min-height: 44px;
+  padding: 12px 17px;
+  border-radius: 12px;
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.transactions-page .stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.transactions-page .stat-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 24px;
+  border-radius: 17px;
+  background: var(--surface-gradient);
+}
+
+.transactions-page .stat-card::after {
+  position: absolute;
+  right: -32px;
+  bottom: -55px;
+  width: 145px;
+  height: 145px;
+  border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.transactions-page .stat-card h2 {
+  margin-top: 15px;
+  font-size: clamp(25px, 3vw, 34px);
+  letter-spacing: -1.2px;
+}
+
+.transactions-page .stat-icon {
+  border-radius: 13px;
+}
+
+.transactions-page .transactions-panel {
+  padding: 24px;
+  border-radius: 18px;
+}
+
+.transactions-page .panel-heading {
+  margin-bottom: 20px;
+}
+
+.transactions-page .panel-heading h3 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+
+.transactions-page .panel-heading p {
+  margin-top: 5px;
+}
+
+.transaction-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.transaction-controls .search-box {
+  flex: 1;
+  min-width: min(100%, 230px);
+  min-height: 43px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border-radius: 10px;
+}
+
+.transaction-controls .search-box input {
+  width: 100%;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.transaction-controls select {
+  min-width: 160px;
+  min-height: 43px;
+  padding: 0 35px 0 12px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12px;
+  outline: none;
+}
+
+.transaction-controls select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.transactions-page .transaction-table {
+  margin-top: 18px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.transactions-page .table-header,
+.transactions-page .transaction-row {
+  min-width: 720px;
+  grid-template-columns: minmax(190px, 1.6fr) minmax(105px, 0.9fr) minmax(105px, 0.9fr) minmax(120px, 1fr) 76px;
+  gap: 14px;
+  padding: 16px 12px;
+}
+
+.transactions-page .table-header {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  border: 0;
+  border-radius: 9px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.transactions-page .transaction-row {
+  min-height: 72px;
+  border-bottom: 1px solid var(--border);
+  transition: background 160ms ease;
+}
+
+.transactions-page .transaction-row:hover {
+  background: var(--bg-hover);
+}
+
+.transactions-page .transaction-name {
+  min-width: 0;
+}
+
+.transactions-page .transaction-name strong {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transactions-page .transaction-icon {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.transactions-page .transaction-row:has(.amount-income) .transaction-icon {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--bg-card));
+}
+
+.transactions-page .transaction-row:has(.amount-expense) .transaction-icon {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 9%, var(--bg-card));
+}
+
+.transactions-page .category-text {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.transactions-page .date-text {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.transactions-page .amount-income,
+.transactions-page .amount-expense {
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.transaction-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.transaction-actions button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.transaction-actions button:hover {
+  transform: translateY(-2px);
+}
+
+.transaction-actions .edit-btn {
+  color: var(--info);
+}
+
+.transaction-actions .edit-btn:hover {
+  border-color: var(--info);
+}
+
+.transaction-actions .delete-btn {
+  color: var(--danger);
+}
+
+.transaction-actions .delete-btn:hover {
+  border-color: var(--danger);
+}
+
+.transactions-page .empty-message {
+  padding: 38px 18px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Add / edit transaction modal */
+.transactions-page .modal-overlay {
+  z-index: 120;
+  overflow-y: auto;
+  padding: 24px 16px;
+  background: rgba(2, 8, 20, 0.68);
+  backdrop-filter: blur(9px);
+}
+
+.transactions-page .transaction-form {
+  max-height: min(90vh, 850px);
+  overflow-y: auto;
+  max-width: 500px;
+  padding: 27px;
+  gap: 10px;
+  border-radius: 20px;
+  background: var(--bg-card);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.28);
+  animation: transaction-modal-enter 200ms ease-out both;
+}
+
+.transactions-page .modal-heading {
+  position: sticky;
+  top: -27px;
+  z-index: 2;
+  margin: -27px -27px 12px;
+  padding: 22px 27px 16px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.transactions-page .modal-heading h2 {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+
+.transactions-page .modal-heading button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.transactions-page .transaction-form label {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.transactions-page .transaction-form input,
+.transactions-page .transaction-form select {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 12px;
+  background: var(--surface-field);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.transactions-page .transaction-form input:focus,
+.transactions-page .transaction-form select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.transactions-page .submit-btn {
+  min-height: 45px;
+  margin-top: 12px;
+  border-radius: 11px;
+}
+
+@keyframes transaction-modal-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 700px) {
+  .transactions-page .welcome-section {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .transactions-page .welcome-section .primary-btn {
+    width: 100%;
+  }
+
+  .transactions-page .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .transactions-page .transactions-panel {
+    padding: 16px 12px;
+  }
+
+  .transaction-controls {
+    align-items: stretch;
+    padding: 10px;
+  }
+
+  .transaction-controls .search-box,
+  .transaction-controls select {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .transactions-page .transaction-form {
+    padding: 21px;
+  }
+
+  .transactions-page .modal-heading {
+    top: -21px;
+    margin: -21px -21px 10px;
+    padding: 17px 21px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transactions-page *,
+  .transactions-page *::before,
+  .transactions-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
