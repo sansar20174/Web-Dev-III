@@ -72,7 +72,7 @@ const startGithubLogin = (req, res) => {
 };
 
 const githubCallback = async (req, res) => {
-  const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+  const frontendUrl = process.env.CLIENT_URL || process.env.FRONTEND_URL || "http://localhost:5173";
   try {
     const { code, state, error } = req.query;
     const savedState = req.cookies.github_oauth_state;
