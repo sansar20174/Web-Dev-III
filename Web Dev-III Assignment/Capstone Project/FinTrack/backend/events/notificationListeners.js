@@ -3,31 +3,29 @@ const User = require("../models/User");
 const Notification = require("../models/Notification");
 const { sendEmail } = require("../services/emailService");
 
-// Handle side effects after a transaction is successfully created.
 appEvents.on("transaction.created", async ({ userId, transaction, io }) => {
   try {
-    const notification = await Notification.create({
-      userId,
-      title: transaction.type === "income"
-        ? "Income Added Successfully"
-        : "Expense Added Successfully",
-      message: `Your ${transaction.type} of ₹${transaction.amount} for ${transaction.category} has been recorded.`,
-      type: "transaction"
-    });
+    const user = await User.findById(userId).select("name email preferences");
+    if (!user) return;
 
-    // Preserve the existing real-time in-app notification feature.
-    if (io) {
-      io.to(String(userId)).emit("newNotification", notification);
+    const notificationSettings = user.preferences?.notifications || {};
+    if (notificationSettings.transactions !== false && notificationSettings.inApp !== false) {
+      const notification = await Notification.create({
+        userId,
+        title: transaction.type === "income" ? "Income Added Successfully" : "Expense Added Successfully",
+        message: `Your ${transaction.type} of ₹${transaction.amount} for ${transaction.category} has been recorded.`,
+        type: "transaction"
+      });
+
+      if (io) {
+        io.to(String(userId)).emit("newNotification", notification);
+      }
     }
 
-    // Email is an additional channel and must not block transaction creation.
-    const user = await User.findById(userId).select("name email");
-
-    if (user && user.email) {
+    if (notificationSettings.email !== false && user.email) {
       const subject = transaction.type === "income"
         ? "FinTrack: Income recorded"
         : "FinTrack: Expense recorded";
-
       const text = [
         `Hello ${user.name || "there"},`,
         "",
@@ -40,7 +38,6 @@ appEvents.on("transaction.created", async ({ userId, transaction, io }) => {
         "",
         "FinTrack"
       ].join("\n");
-
       await sendEmail({ to: user.email, subject, text });
     }
   } catch (error) {
