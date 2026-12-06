@@ -188,6 +188,16 @@ a {
   background: var(--accent);
 }
 
+@keyframes content-card-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 /* Smooth theme transitions */
 button,
 input,
