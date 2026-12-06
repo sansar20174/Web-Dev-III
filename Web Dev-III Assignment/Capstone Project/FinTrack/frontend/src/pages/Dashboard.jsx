@@ -7,7 +7,7 @@ import {
   PiggyBank, CalendarDays
 } from "lucide-react";
 import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Legend
 } from "recharts";
 import {
@@ -196,15 +196,15 @@ function Dashboard() {
           </div>
           <div className="dashboard-chart">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} barGap={7}>
+              <LineChart data={chartData} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid)" />
-                <XAxis dataKey="month" axisLine={false} tickLine={false} stroke="var(--text-soft)" />
-                <YAxis axisLine={false} tickLine={false} stroke="var(--text-soft)" tickFormatter={(v) => v >= 1000 ? `₹${v / 1000}k` : `₹${v}`} />
-                <Tooltip formatter={(value) => currency(value)} contentStyle={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)", borderRadius: 12, color: "var(--text-primary)" }} />
+                <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: "var(--text-muted)", fontSize: 11 }} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--text-muted)", fontSize: 11 }} tickFormatter={(v) => v >= 1000 ? `₹${v / 1000}k` : `₹${v}`} />
+                <Tooltip formatter={(value) => currency(value)} contentStyle={{ background: "var(--bg-card)", border: "1px solid var(--border-strong)", borderRadius: 16, color: "var(--text-primary)" }} />
                 <Legend />
-                <Bar dataKey="income" name="Income" fill="var(--success)" radius={[5, 5, 0, 0]} />
-                <Bar dataKey="expense" name="Expenses" fill="var(--danger)" radius={[5, 5, 0, 0]} />
-              </BarChart>
+                <Line type="monotone" dataKey="income" name="Income" stroke="#3b82f6" strokeWidth={2.8} dot={{ r: 4, fill: "#3b82f6", stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6 }} />
+                <Line type="monotone" dataKey="expense" name="Expenses" stroke="#18181b" strokeWidth={2.5} strokeDasharray="5 4" dot={{ r: 4, fill: "#18181b", stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6 }} />
+              </LineChart>
             </ResponsiveContainer>
           </div>
         </article>
@@ -218,7 +218,7 @@ function Dashboard() {
             <>
               <div className="dashboard-budget-total">{currency(totalBudget)}</div>
               <span className="dashboard-muted-label">Total planned budget</span>
-              <div className="dashboard-budget-progress"><span style={{ width: `${budgetPercent}%` }} /></div>
+              <div className="dashboard-budget-progress"><span className="progress-stripe" style={{ width: `${budgetPercent}%` }} /></div>
               <div className="dashboard-budget-details">
                 <span>{currency(monthSpent)} spent</span>
                 <strong className={remainingBudget < 0 ? "over-budget" : ""}>

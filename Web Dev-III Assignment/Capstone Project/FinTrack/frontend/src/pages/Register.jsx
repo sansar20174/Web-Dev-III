@@ -9,7 +9,7 @@ function Register() {
   const [formData, setFormData] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [theme, setTheme] = useState(() => localStorage.getItem("fintrack-theme") || "dark");
+  const [theme, setTheme] = useState(() => localStorage.getItem("fintrack-theme") || "light");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
