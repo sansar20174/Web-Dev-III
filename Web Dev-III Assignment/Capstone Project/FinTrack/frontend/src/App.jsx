@@ -42,13 +42,13 @@ function App() {
 
             <Route element={<ProtectedRoute allowedRoles={["user", "admin"]} />}>
               <Route path="/notifications" element={<Notifications />} />
+              <Route path="/settings" element={<Settings />} />
             </Route>
 
             <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
               <Route path="/transactions" element={<Transactions />} />
               <Route path="/budgets" element={<Budgets />} />
               <Route path="/analytics" element={<Analytics />} />
-              <Route path="/settings" element={<Settings />} />
             </Route>
           </Route>
         </Route>
